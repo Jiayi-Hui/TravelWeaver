@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f8f86" />
+    <meta
+      name="description"
+      content="TripWeaver 是复杂旅行购票助手，用于规划多城市行程、比较组合方案并识别机票购买风险。"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="TripWeaver" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>TripWeaver - 复杂旅行购票助手</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="./src/styles.css?v=20260627" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">TW</span>
+          <div>
+            <strong>TripWeaver</strong>
+            <span>复杂旅行购票助手</span>
+          </div>
+        </div>
+        <nav class="top-actions" aria-label="主要操作">
+          <button class="icon-button" id="resetPlan" title="重置">↺</button>
+          <button class="ghost-button" id="loadDemo">载入样例</button>
+          <button class="primary-button" id="searchTrips">搜索组合</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="workspace-hero">
+          <div class="hero-copy">
+            <p>Agent Team 已上线</p>
+            <h1>先把多城市行程、组合票价和购票风险算清楚。</h1>
+          </div>
+          <div class="hero-metrics" aria-label="实时规划摘要">
+            <div><span id="metricRoutes">0</span><small>候选组合</small></div>
+            <div><span id="metricSavings">--</span><small>最高节省</small></div>
+            <div><span id="metricRisk">--</span><small>最低风险</small></div>
+          </div>
+        </section>
+
+        <section class="planner-grid">
+          <aside class="planner-panel">
+            <div class="panel-heading">
+              <div>
+                <p>Trip Brief</p>
+                <h2>你的复杂行程</h2>
+              </div>
+              <button class="icon-button" id="addLeg" title="添加航段">＋</button>
+            </div>
+
+            <div id="legsList" class="legs-list"></div>
+
+            <div class="control-grid">
+              <label>
+                乘客
+                <input id="travelers" type="number" min="1" max="9" value="2" />
+              </label>
+              <label>
+                舱位
+                <select id="cabin">
+                  <option>经济舱</option>
+                  <option>超级经济舱</option>
+                  <option>商务舱</option>
+                </select>
+              </label>
+              <label>
+                预算上限
+                <input id="budget" type="number" min="300" step="50" value="3600" />
+              </label>
+              <label>
+                托运行李
+                <select id="bags">
+                  <option value="0">不需要</option>
+                  <option value="1" selected>1 件</option>
+                  <option value="2">2 件</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="slider-row">
+              <div>
+                <strong>转机保守度</strong>
+                <span id="riskLabel">平衡</span>
+              </div>
+              <input id="riskTolerance" type="range" min="1" max="5" value="3" />
+            </div>
+
+            <div class="toggle-list">
+              <label><input id="allowSelfTransfer" type="checkbox" checked /> 允许自助转机</label>
+              <label><input id="allowSeparateTickets" type="checkbox" checked /> 允许分开出票</label>
+              <label><input id="includeTrains" type="checkbox" /> 纳入铁路/廉航接驳</label>
+            </div>
+          </aside>
+
+          <section class="results-panel">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="results">组合结果</button>
+              <button class="tab" data-tab="agents">Agent 辩论</button>
+              <button class="tab" data-tab="architecture">接入架构</button>
+            </div>
+
+            <div id="resultsView" class="tab-view active">
+              <div class="result-toolbar">
+                <div>
+                  <p>Search Output</p>
+                  <h2>推荐购买组合</h2>
+                </div>
+                <select id="sortMode">
+                  <option value="balanced">综合排序</option>
+                  <option value="cheap">最低价格</option>
+                  <option value="fast">最短耗时</option>
+                  <option value="safe">最低风险</option>
+                </select>
+              </div>
+              <div id="resultsList" class="results-list"></div>
+            </div>
+
+            <div id="agentsView" class="tab-view">
+              <div class="agent-board" id="agentBoard"></div>
+            </div>
+
+            <div id="architectureView" class="tab-view">
+              <div class="architecture">
+                <div class="arch-lane">
+                  <h3>1. Demand Parser</h3>
+                  <p>把自然语言、多城市、停留天数、签证、行李、预算和偏好解析成结构化搜索图。</p>
+                </div>
+                <div class="arch-lane">
+                  <h3>2. Supplier Mesh</h3>
+                  <p>适配 Amadeus、Sabre、NDC、航司官网、OTA、铁路和支付网关；当前原型使用 Mock Provider。</p>
+                </div>
+                <div class="arch-lane">
+                  <h3>3. Bundle Optimizer</h3>
+                  <p>对单票、分段票、自助转机、开口程做价格/时间/风险多目标评分。</p>
+                </div>
+                <div class="arch-lane">
+                  <h3>4. Checkout Guard</h3>
+                  <p>购买前锁价、重复姓名校验、行李一致性、最小转机时间、退改签差异和支付失败回滚。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="purchase-panel">
+            <div class="panel-heading">
+              <div>
+                <p>Checkout Pack</p>
+                <h2>购买包</h2>
+              </div>
+              <span id="selectedScore" class="score-pill">--</span>
+            </div>
+            <div id="purchasePack" class="purchase-pack"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="checkoutDialog">
+      <form method="dialog" class="checkout-modal">
+        <div>
+          <p>模拟下单</p>
+          <h2>锁价与组合出票检查</h2>
+        </div>
+        <div id="checkoutSummary"></div>
+        <menu>
+          <button class="ghost-button" value="cancel">取消</button>
+          <button class="primary-button" value="confirm">确认模拟购买</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="./src/app.js?v=20260627"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

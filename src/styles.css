@@ -1,0 +1,609 @@
+:root {
+  --ink: #17211f;
+  --muted: #66706d;
+  --panel: rgba(255, 255, 255, 0.92);
+  --line: #dfe7e2;
+  --teal: #0f8f86;
+  --amber: #d9822b;
+  --sky: #3e8ed0;
+  --rose: #bd4b5d;
+  --soft: #f4f8f6;
+  --shadow: 0 20px 50px rgba(21, 40, 38, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1120px;
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #eef4f1;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(239, 246, 243, 0.2), #eef4f1 450px),
+    url("../assets/route-network.png") center top / 100% auto no-repeat;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  color: white;
+}
+
+.brand,
+.top-actions,
+.panel-heading,
+.result-toolbar,
+.hero-metrics,
+.tabs,
+.slider-row > div,
+.flight-line,
+.risk-row,
+.modal-check {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  color: #082724;
+  background: #ffffff;
+  font-weight: 900;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+.top-actions {
+  gap: 10px;
+}
+
+.primary-button,
+.ghost-button,
+.icon-button {
+  min-height: 38px;
+  border-radius: 8px;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.primary-button {
+  padding: 0 16px;
+  color: white;
+  background: var(--teal);
+  box-shadow: 0 10px 24px rgba(15, 143, 134, 0.24);
+}
+
+.ghost-button {
+  padding: 0 14px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.icon-button {
+  width: 38px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.icon-button:hover {
+  transform: translateY(-1px);
+}
+
+main {
+  padding: 0 24px 32px;
+}
+
+.workspace-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  min-height: 210px;
+  color: white;
+}
+
+.hero-copy {
+  max-width: 760px;
+  padding-bottom: 28px;
+}
+
+.hero-copy p,
+.panel-heading p,
+.result-toolbar p,
+.checkout-modal p {
+  margin: 0 0 5px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-copy p {
+  color: #a8fff0;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  max-width: 720px;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.hero-metrics {
+  gap: 10px;
+  padding-bottom: 30px;
+}
+
+.hero-metrics div {
+  width: 112px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(4, 19, 18, 0.38);
+  backdrop-filter: blur(16px);
+}
+
+.hero-metrics span,
+.hero-metrics small {
+  display: block;
+}
+
+.hero-metrics span {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.hero-metrics small {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: 330px minmax(520px, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+}
+
+.planner-panel,
+.results-panel,
+.purchase-panel {
+  border: 1px solid rgba(223, 231, 226, 0.85);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.planner-panel,
+.purchase-panel {
+  padding: 16px;
+}
+
+.panel-heading,
+.result-toolbar {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h2,
+h3 {
+  margin: 0;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+.legs-list {
+  display: grid;
+  gap: 10px;
+}
+
+.leg-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.leg-card label,
+.control-grid label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.leg-card .wide {
+  grid-column: 1 / -1;
+}
+
+.remove-leg {
+  justify-self: end;
+  color: var(--rose);
+  background: transparent;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0 10px;
+  color: var(--ink);
+  background: white;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.slider-row {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.slider-row > div {
+  justify-content: space-between;
+}
+
+.slider-row span {
+  color: var(--amber);
+  font-weight: 800;
+}
+
+.toggle-list {
+  display: grid;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.toggle-list label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.toggle-list input {
+  width: auto;
+  min-height: auto;
+}
+
+.tabs {
+  gap: 6px;
+  padding: 12px 12px 0;
+}
+
+.tab {
+  flex: 1;
+  min-height: 38px;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted);
+  background: transparent;
+  font-weight: 800;
+}
+
+.tab.active {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.tab-view {
+  display: none;
+  padding: 16px;
+}
+
+.tab-view.active {
+  display: block;
+}
+
+.result-toolbar select {
+  width: 145px;
+}
+
+.results-list,
+.agent-board,
+.purchase-pack,
+.architecture {
+  display: grid;
+  gap: 12px;
+}
+
+.result-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.result-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.route-title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.badge {
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #06322f;
+  background: #dff5f1;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.price-block {
+  text-align: right;
+}
+
+.price-block strong {
+  display: block;
+  font-size: 24px;
+}
+
+.price-block span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.flight-stack {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.flight-line {
+  min-height: 42px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: var(--soft);
+}
+
+.flight-line strong {
+  min-width: 120px;
+}
+
+.flight-line span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.score-grid div,
+.agent-card,
+.risk-row,
+.purchase-box,
+.arch-lane,
+.modal-check {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.score-grid div {
+  padding: 9px;
+}
+
+.score-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.score-grid strong {
+  font-size: 17px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 0 14px 14px;
+}
+
+.agent-card {
+  padding: 14px;
+}
+
+.agent-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.agent-card strong {
+  font-size: 16px;
+}
+
+.agent-card span {
+  color: var(--amber);
+  font-weight: 900;
+}
+
+.agent-card p,
+.arch-lane p,
+.purchase-box p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.score-pill {
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: white;
+  background: var(--teal);
+  font-weight: 900;
+}
+
+.purchase-box {
+  padding: 12px;
+}
+
+.purchase-box h3 {
+  margin-bottom: 8px;
+}
+
+.risk-row {
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.risk-row span {
+  color: var(--muted);
+}
+
+.risk-low {
+  color: var(--teal);
+}
+
+.risk-mid {
+  color: var(--amber);
+}
+
+.risk-high {
+  color: var(--rose);
+}
+
+.arch-lane {
+  padding: 16px;
+}
+
+dialog {
+  width: min(560px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 30px 90px rgba(9, 26, 25, 0.34);
+}
+
+dialog::backdrop {
+  background: rgba(8, 24, 23, 0.45);
+}
+
+.checkout-modal {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+}
+
+.modal-check {
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 900px) {
+  body {
+    min-width: 0;
+  }
+
+  .topbar,
+  .workspace-hero,
+  .planner-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+    gap: 14px;
+  }
+
+  .hero-copy h1 {
+    font-size: 34px;
+  }
+
+  .hero-metrics {
+    align-items: stretch;
+  }
+
+  .hero-metrics div {
+    flex: 1;
+    width: auto;
+  }
+}
