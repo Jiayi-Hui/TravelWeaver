@@ -12,6 +12,8 @@ const airportData = {
   Rome: { code: "ROM", name: "罗马", region: "Europe" },
   Barcelona: { code: "BCN", name: "巴塞罗那", region: "Europe" },
   NewYork: { code: "NYC", name: "纽约", region: "North America" },
+  Toronto: { code: "YYZ", name: "多伦多", region: "North America" },
+  Vancouver: { code: "YVR", name: "温哥华", region: "North America" },
   LosAngeles: { code: "LAX", name: "洛杉矶", region: "North America" },
 };
 
@@ -48,6 +50,7 @@ let legs = [
 ];
 let searchResults = [];
 let selectedResult = null;
+let liveFareQuotes = [];
 
 const $ = (selector) => document.querySelector(selector);
 const money = (value) => `$${Math.round(value).toLocaleString()}`;
@@ -105,7 +108,9 @@ function createFlightOption(leg, supplier, legIndex, packageIndex) {
   const cabinFactor = { "经济舱": 1, "超级经济舱": 1.62, "商务舱": 3.1 }[$("#cabin").value];
   const daySeed = new Date(leg.date).getDate() || 11;
   const variance = 0.86 + ((daySeed + legIndex * 7 + packageIndex * 5) % 18) / 100;
-  const price = (distance * 0.11 + 88 + leg.stay * 4) * supplier.priceFactor * variance * cabinFactor;
+  const quote = liveFareQuotes.find((item) => item.from === airportData[leg.from].code && item.to === airportData[leg.to].code);
+  const mockPrice = (distance * 0.11 + 88 + leg.stay * 4) * supplier.priceFactor * variance * cabinFactor;
+  const price = quote?.found ? Number(quote.price) * supplier.priceFactor * cabinFactor : mockPrice;
   const duration = Math.round(distance / 470 + 2 + ((legIndex + packageIndex) % 4));
   const selfTransfer = supplier.id === "ota" || supplier.id === "lcc";
   const layover = selfTransfer ? 85 + ((daySeed + packageIndex * 19) % 150) : 70 + ((daySeed + packageIndex * 13) % 90);
@@ -127,6 +132,7 @@ function createFlightOption(leg, supplier, legIndex, packageIndex) {
     layover,
     selfTransfer,
     protected: supplier.id === "gds" || supplier.id === "ndc",
+    quote,
   };
 }
 
@@ -225,6 +231,7 @@ function renderResults() {
                     <strong>${flight.from.code} → ${flight.to.code}</strong>
                     <span>${flight.date} · ${flight.carrier}</span>
                     <span>${flight.duration}h · 转机 ${flight.layover}m</span>
+                    <span>${flight.quote?.found ? `Travelpayouts ${money(flight.quote.price)}` : "模拟价"}</span>
                   </div>
                 `,
               )
@@ -251,6 +258,47 @@ function renderResults() {
 
   if (!selectedResult && sorted[0]) selectedResult = sorted[0];
   renderPurchasePack();
+}
+
+function renderLiveFareStatus(status, detail = "") {
+  const statusNode = $("#liveFareStatus");
+  if (!statusNode) return;
+  statusNode.innerHTML = `
+    <strong>${status}</strong>
+    <span>${detail}</span>
+  `;
+}
+
+async function fetchLiveFareQuotes() {
+  readLegsFromDom();
+  const payload = legs.map((leg) => ({
+    from: airportData[leg.from].code,
+    to: airportData[leg.to].code,
+    date: leg.date,
+  }));
+
+  renderLiveFareStatus("查询中", "正在从 Travelpayouts 拉取缓存最低价。");
+
+  try {
+    const response = await fetch(`/api/travelpayouts?legs=${encodeURIComponent(JSON.stringify(payload))}`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      liveFareQuotes = [];
+      renderLiveFareStatus("未连接", data.setup || data.error || "需要配置服务端 token。");
+      runSearch();
+      return;
+    }
+
+    liveFareQuotes = data.quotes || [];
+    const found = liveFareQuotes.filter((quote) => quote.found).length;
+    renderLiveFareStatus("已补价", `${found}/${liveFareQuotes.length} 段有缓存价格；最终价格以购买页为准。`);
+    runSearch();
+  } catch (error) {
+    liveFareQuotes = [];
+    renderLiveFareStatus("查询失败", "网络或 API 暂时不可用，已保留模拟组合。");
+    runSearch();
+  }
 }
 
 function renderPurchasePack() {
@@ -335,6 +383,7 @@ function bindEvents() {
   });
 
   $("#searchTrips").addEventListener("click", runSearch);
+  $("#fetchLiveFares").addEventListener("click", fetchLiveFareQuotes);
   $("#sortMode").addEventListener("change", renderResults);
   $("#riskTolerance").addEventListener("input", () => {
     const labels = ["", "极保守", "保守", "平衡", "灵活", "冒险"];
@@ -357,11 +406,30 @@ function bindEvents() {
     runSearch();
   });
 
+  $("#loadCanadaDemo").addEventListener("click", () => {
+    legs = [
+      { from: "HongKong", to: "Toronto", date: "2026-10-06", stay: 5 },
+      { from: "Toronto", to: "Vancouver", date: "2026-10-12", stay: 4 },
+      { from: "Vancouver", to: "HongKong", date: "2026-10-17", stay: 0 },
+    ];
+    $("#travelers").value = 1;
+    $("#budget").value = 2800;
+    $("#bags").value = 1;
+    $("#allowSelfTransfer").checked = true;
+    $("#allowSeparateTickets").checked = true;
+    liveFareQuotes = [];
+    renderLegs();
+    renderLiveFareStatus("待查询", "点击查询缓存票价，使用 Travelpayouts 后端代理。");
+    runSearch();
+  });
+
   $("#resetPlan").addEventListener("click", () => {
     legs = [{ from: "HongKong", to: "Tokyo", date: "2026-09-12", stay: 3 }];
     searchResults = [];
     selectedResult = null;
+    liveFareQuotes = [];
     renderLegs();
+    renderLiveFareStatus("待查询", "点击查询缓存票价，使用 Travelpayouts 后端代理。");
     renderResults();
     renderAgents();
   });

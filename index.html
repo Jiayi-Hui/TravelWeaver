@@ -14,7 +14,7 @@
     <title>TripWeaver - 复杂旅行购票助手</title>
     <link rel="manifest" href="./manifest.json" />
     <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
-    <link rel="stylesheet" href="./src/styles.css?v=20260627" />
+    <link rel="stylesheet" href="./src/styles.css?v=20260627-2" />
   </head>
   <body>
     <div class="app-shell">
@@ -29,6 +29,7 @@
         <nav class="top-actions" aria-label="主要操作">
           <button class="icon-button" id="resetPlan" title="重置">↺</button>
           <button class="ghost-button" id="loadDemo">载入样例</button>
+          <button class="ghost-button" id="loadCanadaDemo">加拿大线</button>
           <button class="primary-button" id="searchTrips">搜索组合</button>
         </nav>
       </header>
@@ -97,6 +98,14 @@
               <label><input id="allowSelfTransfer" type="checkbox" checked /> 允许自助转机</label>
               <label><input id="allowSeparateTickets" type="checkbox" checked /> 允许分开出票</label>
               <label><input id="includeTrains" type="checkbox" /> 纳入铁路/廉航接驳</label>
+            </div>
+
+            <div class="fare-connector">
+              <div id="liveFareStatus">
+                <strong>待查询</strong>
+                <span>点击查询缓存票价，使用 Travelpayouts 后端代理。</span>
+              </div>
+              <button class="primary-button" id="fetchLiveFares">查询缓存票价</button>
             </div>
           </aside>
 
@@ -177,7 +186,7 @@
       </form>
     </dialog>
 
-    <script src="./src/app.js?v=20260627"></script>
+    <script src="./src/app.js?v=20260627-2"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {

@@ -45,6 +45,19 @@ iPhone 用户需要用 Safari 打开网址，然后点分享，选择“添加�
 - Agent Team 视角：产品经理、架构师、消费者、机票伤患者
 - 接入架构说明：Demand Parser、Supplier Mesh、Bundle Optimizer、Checkout Guard
 - PWA 安装支持：manifest、service worker、离线缓存、安装图标
+- Travelpayouts 后端代理：可用缓存最低价补全每段参考价格，不在前端暴露 API token
+
+## Travelpayouts 配置
+
+不要把 Travelpayouts token 写进 `src/app.js` 或任何前端文件。部署到 Vercel 后，在项目 Environment Variables 添加：
+
+```text
+TRAVELPAYOUTS_TOKEN=<your-token>
+```
+
+然后重新部署。前端会请求 `/api/travelpayouts`，由 Vercel Serverless Function 代为调用 Travelpayouts。
+
+当前接入使用 Aviasales/Travelpayouts 的缓存最低价数据，只作为参考价，不保证实时可买、不负责出票。正式购买仍需跳转供应商 checkout 确认价格、行李、退改签和可用性。
 
 ## 生产化方向
 

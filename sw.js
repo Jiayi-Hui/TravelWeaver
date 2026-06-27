@@ -1,10 +1,10 @@
-const CACHE_NAME = "tripweaver-pwa-v1";
+const CACHE_NAME = "tripweaver-pwa-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/src/styles.css?v=20260627",
-  "/src/app.js?v=20260627",
+  "/src/styles.css?v=20260627-2",
+  "/src/app.js?v=20260627-2",
   "/assets/route-network.png",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
